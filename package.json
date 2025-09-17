@@ -2,20 +2,41 @@
   "name": "fun-pump",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "hardhat test"
   },
   "dependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.1.0",
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
     "@openzeppelin/contracts": "^5.1.0",
+    "ethers": "^6.15.0",
     "next": "15.0.3",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },
   "devDependencies": {
-    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
-    "hardhat": "^2.22.16"
-  }
+    "@nomicfoundation/hardhat-ignition": "^3.0.3",
+    "hardhat": "^3.0.6"
+  },
+  "description": "- Solidity (Writing Smart Contracts & Tests) - Javascript (Next.js & Testing) - [Hardhat](https://hardhat.org/) (Development Framework) - [Ethers.js](https://docs.ethers.io/v5/) (Blockchain Interaction) - [Next.js](https://nextjs.org/) (Frontend Framework)",
+  "main": "hardhat.config.js",
+  "directories": {
+    "test": "test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dappuniversity/fun-pump.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/dappuniversity/fun-pump/issues"
+  },
+  "homepage": "https://github.com/dappuniversity/fun-pump#readme"
 }

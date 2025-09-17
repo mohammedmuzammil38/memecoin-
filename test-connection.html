@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Connection</title>
+    <script src="https://cdn.ethers.io/lib/ethers-5.7.2.umd.min.js"></script>
+</head>
+<body>
+    <h1>Test Your Connection</h1>
+    <button onclick="testConnection()">Test Connection</button>
+    <div id="result"></div>
+
+    <script>
+        async function testConnection() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '<p>Testing...</p>';
+            
+            try {
+                // Check MetaMask
+                if (typeof window.ethereum === 'undefined') {
+                    resultDiv.innerHTML = '<p style="color: red;">❌ MetaMask not detected</p>';
+                    return;
+                }
+                
+                // Create provider
+                const provider = new ethers.providers.Web3Provider(window.ethereum);
+                const network = await provider.getNetwork();
+                
+                let result = '<h3>Connection Test Results:</h3>';
+                result += `<p>✅ MetaMask detected</p>`;
+                result += `<p>🌐 Network: ${network.name}</p>`;
+                result += `<p>🔢 Chain ID: ${network.chainId}</p>`;
+                
+                if (network.chainId !== 31337) {
+                    result += `<p style="color: red;">❌ Wrong network! Please switch to localhost (Chain ID: 31337)</p>`;
+                } else {
+                    result += `<p style="color: green;">✅ Correct network!</p>`;
+                }
+                
+                // Test contract
+                const contractAddress = "0x5FbDB2315678afecb367f032d93F642f64180aa3";
+                const factoryABI = [
+                    "function totalTokens() view returns (uint256)",
+                    "function fee() view returns (uint256)"
+                ];
+                
+                const factory = new ethers.Contract(contractAddress, factoryABI, provider);
+                const totalTokens = await factory.totalTokens();
+                const fee = await factory.fee();
+                
+                result += `<p>✅ Contract connected!</p>`;
+                result += `<p>🎯 Total tokens: ${totalTokens.toString()}</p>`;
+                result += `<p>💰 Fee: ${ethers.utils.formatEther(fee)} ETH</p>`;
+                result += `<p style="color: green;">🎉 Everything is working!</p>`;
+                
+                resultDiv.innerHTML = result;
+                
+            } catch (error) {
+                resultDiv.innerHTML = `<p style="color: red;">❌ Error: ${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>

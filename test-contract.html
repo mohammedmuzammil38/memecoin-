@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Contract</title>
+    <script src="https://cdn.ethers.io/lib/ethers-5.7.2.umd.min.js"></script>
+</head>
+<body>
+    <h1>Test Contract Connection</h1>
+    <button onclick="testContract()">Test Contract</button>
+    <div id="result"></div>
+
+    <script>
+        async function testContract() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '<p>Testing contract...</p>';
+            
+            try {
+                // Check MetaMask
+                if (typeof window.ethereum === 'undefined') {
+                    resultDiv.innerHTML = '<p style="color: red;">❌ MetaMask not detected</p>';
+                    return;
+                }
+                
+                // Create provider
+                const provider = new ethers.providers.Web3Provider(window.ethereum);
+                const network = await provider.getNetwork();
+                
+                let result = '<h3>Contract Test Results:</h3>';
+                result += `<p>🌐 Network: ${network.name}</p>`;
+                result += `<p>🔢 Chain ID: ${network.chainId}</p>`;
+                
+                // Test contract
+                const contractAddress = "0x5FbDB2315678afecb367f032d93F642f64180aa3";
+                const factoryABI = [
+                    "function totalTokens() view returns (uint256)",
+                    "function fee() view returns (uint256)",
+                    "function owner() view returns (address)"
+                ];
+                
+                const factory = new ethers.Contract(contractAddress, factoryABI, provider);
+                
+                // Test if contract exists
+                const code = await provider.getCode(contractAddress);
+                if (code === '0x') {
+                    result += `<p style="color: red;">❌ No contract at address ${contractAddress}</p>`;
+                    result += `<p>💡 Make sure Hardhat node is running and contract is deployed</p>`;
+                } else {
+                    result += `<p style="color: green;">✅ Contract exists at ${contractAddress}</p>`;
+                    
+                    // Test contract functions
+                    const totalTokens = await factory.totalTokens();
+                    const fee = await factory.fee();
+                    const owner = await factory.owner();
+                    
+                    result += `<p>🎯 Total tokens: ${totalTokens.toString()}</p>`;
+                    result += `<p>💰 Fee: ${ethers.utils.formatEther(fee)} ETH</p>`;
+                    result += `<p>👤 Owner: ${owner}</p>`;
+                    result += `<p style="color: green;">🎉 Contract is working!</p>`;
+                }
+                
+                resultDiv.innerHTML = result;
+                
+            } catch (error) {
+                resultDiv.innerHTML = `<p style="color: red;">❌ Error: ${error.message}</p>`;
+                console.error('Full error:', error);
+            }
+        }
+    </script>
+</body>
+</html>
+
+
